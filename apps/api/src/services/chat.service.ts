@@ -27,7 +27,7 @@ export const chatService = {
 
     try {
       const completion = await groqClient.chat.completions.create({
-        model: "llama-3.3-70b-versatile",
+        model: "qwen/qwen3.6-27b",
         messages: [
           {
             role: "system",
@@ -226,7 +226,7 @@ export const chatService = {
     );
 
     const stream = await groqClient.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "qwen/qwen3.6-27b",
       messages: [
         { role: "system", content: "You are a helpful assistant." },
         ...formattedHistory,
@@ -306,7 +306,7 @@ export const chatService = {
 
     try {
       const completion = await groqClient.chat.completions.create({
-        model: "llama-3.3-70b-versatile",
+        model: "qwen/qwen3.6-27b",
         messages,
         response_format: { type: "json_object" },
       });
@@ -383,7 +383,7 @@ async function generateAndSaveChatTitle(
     const prompt = buildTitleGenerationPrompt(firstMessage);
 
     const completion = await groqClient.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: "qwen/qwen3.6-27b",
       messages: [{ role: "user", content: prompt }],
     });
 
