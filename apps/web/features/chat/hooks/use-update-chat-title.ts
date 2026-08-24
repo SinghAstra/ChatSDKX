@@ -5,7 +5,6 @@ import { chatKeys } from "@/features/chat/api/query-keys";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-// Use the exact type that your sidebar query returns
 interface SidebarChat {
   id: string;
   title: string;

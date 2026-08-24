@@ -121,7 +121,6 @@ export function ChatHeader() {
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              asChild
               className="sm:hidden cursor-pointer flex items-center gap-2"
               onClick={handleNewChat}
             >

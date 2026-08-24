@@ -93,7 +93,6 @@ export function ChatSidebarItem({
     }
   };
 
-  // State 1: Title Generating (Skeleton)
   if (chat.title === null) {
     return (
       <SidebarMenuItem>
@@ -107,7 +106,6 @@ export function ChatSidebarItem({
     );
   }
 
-  // State 2: Renaming Input
   if (isEditing) {
     return (
       <SidebarMenuItem>
@@ -127,7 +125,6 @@ export function ChatSidebarItem({
     );
   }
 
-  // State 3: Normal Link with Context Menu
   return (
     <SidebarMenuItem>
       <SidebarMenuButton

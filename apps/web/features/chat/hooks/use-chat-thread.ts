@@ -95,7 +95,6 @@ export function useChatThread(chatId: string) {
       const previousListsData =
         queryClient.getQueryData<ChatBase[]>(listsQueryKey);
 
-      // Optimistically update the individual chat thread view
       queryClient.setQueryData<ChatThread>(queryKey, (old) => {
         const newUserMsg = {
           id: `temp-user-${Date.now()}`,
@@ -120,9 +119,7 @@ export function useChatThread(chatId: string) {
         return { ...old, messages: [...old.messages, newUserMsg, newAsstMsg] };
       });
 
-      // Optimistically prepend the new placeholder chat into the sidebar list cache
       queryClient.setQueryData<ChatBase[]>(listsQueryKey, (oldLists = []) => {
-        // Check if this chat is already in the list to avoid duplicates
         const exists = oldLists.some((chat) => chat.id === chatId);
 
         if (exists) return oldLists;

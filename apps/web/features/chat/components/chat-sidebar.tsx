@@ -63,7 +63,6 @@ export function ChatSidebar() {
       className="bg-sidebar border-r border-sidebar-border"
       collapsible="icon"
     >
-      {/* 1. Header Area (Collapsible Logo & Site Name) */}
       <SidebarHeader className="border-b border-sidebar-border flex flex-row items-center justify-between p-2 group-data-[collapsible=icon]:justify-center">
         {state === "expanded" ? (
           <>
@@ -92,7 +91,6 @@ export function ChatSidebar() {
       </SidebarHeader>
 
       <SidebarContent>
-        {/* 2. Primary Action Group (New Chat) */}
         <SidebarGroup className="animate-in fade-in duration-400">
           <SidebarGroupContent>
             <SidebarMenu className="flex flex-col gap-1">
@@ -113,13 +111,11 @@ export function ChatSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {/* 3. Dynamic Chat List (Only shows when expanded) */}
         {state === "expanded" && (
           <SidebarGroup className="border-t border-sidebar-border/40 pt-2 animate-in fade-in duration-700">
             <SidebarGroupContent className="mt-1">
               <SidebarMenu className="flex flex-col gap-0.5">
                 {isChatsLoading ? (
-                  // Initial fetching state
                   Array.from({ length: 4 }).map((_, index) => (
                     <SidebarMenuItem key={index} className="w-full">
                       <div className="flex items-center gap-2.5 w-full p-2">
@@ -129,12 +125,10 @@ export function ChatSidebar() {
                     </SidebarMenuItem>
                   ))
                 ) : chats.length === 0 ? (
-                  // Empty state
                   <div className="px-3 py-4 text-xs italic text-muted-foreground/40 font-sans tracking-wide select-none">
                     No chats yet.
                   </div>
                 ) : (
-                  // Chat List
                   chats.map((chat) => {
                     const targetUrl = `/chat/${chat.id}`;
 
