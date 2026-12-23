@@ -30,14 +30,12 @@ export async function POST(request: Request): Promise<Response> {
       );
     }
 
-    const transporterResponse = await transporter.sendMail({
+    await transporter.sendMail({
       from: `"StarterX" <${env.SMTP_USER}>`,
       to,
       subject,
       html,
     });
-
-    console.log("transporterResponse is ", transporterResponse);
 
     return NextResponse.json({
       success: true,
