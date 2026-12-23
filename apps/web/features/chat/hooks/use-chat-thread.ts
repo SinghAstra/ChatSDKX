@@ -136,8 +136,7 @@ export function useChatThread(chatId: string) {
 
       return { previousThreadData, previousListsData };
     },
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    onError: (err: any, variables, context) => {
+    onError: (err: Error, _variables, context) => {
       if (context?.previousThreadData) {
         queryClient.setQueryData(queryKey, context.previousThreadData);
       }
