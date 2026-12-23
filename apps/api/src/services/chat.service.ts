@@ -393,8 +393,6 @@ async function generateAndSaveChatTitle(
       throw new Error("Received empty title from Groq.");
     }
 
-    console.log("generatedTitle is ", generatedTitle);
-
     await prisma.chat.update({
       where: { id: chatId },
       data: { title: generatedTitle },
