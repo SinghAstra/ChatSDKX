@@ -43,7 +43,7 @@ export const mailService = {
       }
 
       console.log(
-        `[Vercel Route Sync] Verification link delegated to Next.js successfully for -> ${email}`
+        `[Vercel Route Sync] Verification link delegated to Next.js successfully.`
       );
     } catch (error) {
       logError(error);
@@ -85,7 +85,7 @@ export const mailService = {
       }
 
       console.log(
-        `[Vercel Route Sync] Password reset link delegated to Next.js successfully for -> ${email}`
+        `[Vercel Route Sync] Password reset link delegated to Next.js successfully.`
       );
     } catch (error) {
       logError(error);
