@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import { env } from "@/lib/env";
 import { logError } from "@repo/shared";
 import { NextResponse } from "next/server";
@@ -31,7 +32,7 @@ export async function POST(request: Request): Promise<Response> {
     }
 
     await transporter.sendMail({
-      from: `"StarterX" <${env.SMTP_USER}>`,
+      from: `"${siteConfig.name}" <${env.SMTP_USER}>`,
       to,
       subject,
       html,
